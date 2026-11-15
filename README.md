@@ -17,7 +17,8 @@ $priceBreakdown = VatCalculator::fromGross($variant->price, $variant->tax_rate);
 // ]
 
 // Wyświetlenie w Blade:
-Cena brutto: {{ number_format($priceBreakdown['gross'] / 100, 2, ',', ' ') }} zł (w tym {{ number_format($priceBreakdown['net'] / 100, 2, ',', ' ') }} zł netto)
+Cena brutto: {{ number_format($priceBreakdown['gross'] / 100, 2, ',', ' ') }} zł
+(w tym {{ number_format($priceBreakdown['net'] / 100, 2, ',', ' ') }} zł netto)
 ```
 
 ## Przykład
