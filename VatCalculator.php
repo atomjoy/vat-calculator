@@ -20,8 +20,8 @@ class VatCalculator
                 'rate' => $vatBasisPoints,
             ];
         }
-
-        $netCents = (int) round($grossCents / (1 + ($vatBasisPoints / 10000)), 0, PHP_ROUND_HALF_UP);
+        
+        $netCents = (int) round(($grossCents * 10000) / (10000 + $vatBasisPoints), 0, PHP_ROUND_HALF_UP);
         $vatCents = $grossCents - $netCents;
 
         return [
@@ -49,7 +49,7 @@ class VatCalculator
             ];
         }
 
-        $vatCents = (int) round($netCents * ($vatBasisPoints / 10000), 0, PHP_ROUND_HALF_UP);
+        $vatCents = (int) round(($netCents * $vatBasisPoints) / 10000, 0, PHP_ROUND_HALF_UP);
         $grossCents = $netCents + $vatCents;
 
         return [
